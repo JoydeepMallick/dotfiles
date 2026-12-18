@@ -49,6 +49,50 @@ This repository uses [GNU Stow](https://www.gnu.org/software/stow/) to manage sy
 
 </details>
 
+<details>
+<summary>Expand Bash setup instructions</summary>
+
+### Prerequisites
+
+- Bash
+- curl
+- tar
+- xz-utils
+
+### ble.sh Installation
+
+[ble.sh](https://github.com/akinomyoga/ble.sh) provides interactive shell features such as syntax highlighting, autosuggestions and enhanced completion.
+
+Install the prebuilt nightly release:
+
+```bash
+curl -L https://github.com/akinomyoga/ble.sh/releases/download/nightly/ble-nightly.tar.xz | tar xJf -
+
+bash ble-nightly/ble.sh --install ~/.local/share
+```
+
+### Bash Configuration
+
+The `.bashrc` configuration loads ble.sh and attaches it to the interactive shell.
+
+```bash
+source -- "$HOME/.local/share/blesh/ble.sh" --attach=none
+
+# Keep this at the very end of .bashrc
+[[ ! ${BLE_VERSION-} ]] || ble-attach
+```
+
+### Notes
+
+- ble.sh is installed under `~/.local/share/blesh`.
+- Its loading and appearance settings are maintained in `.bashrc`.
+- The nightly release may change over time.
+- Refer to the [official ble.sh documentation](https://github.com/akinomyoga/ble.sh) for updates.
+
+</details>
+
+
+
 ## 🚀 Installation
 
 **Prerequisites:** Git and GNU Stow.
