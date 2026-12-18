@@ -28,6 +28,7 @@ This repository uses [GNU Stow](https://www.gnu.org/software/stow/) to manage sy
 - Vim
 - Node.js (required by coc.nvim)
 - clangd (C/C++ language server)
+- Nerd Font (JetbrainsMono Nerd Font)
 
 ### Setup
 
