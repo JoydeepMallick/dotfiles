@@ -18,7 +18,7 @@ dotfiles/
 
 Dotfiles are configuration files (usually hidden files beginning with `.`) that customize applications and the shell.
 
-This repository uses [GNU Stow](https://www.gnu.org/software/stow/) to manage symlinks, keeping configurations version-controlled while placing them in their expected locations.
+This repository uses [GNU Stow](https://www.gnu.org/software/stow/) to manage symlinks, keeping configurations version-controlled while placing them in their expected locations. A simple video explaining the usage of stow can be [found here](https://www.youtube.com/watch?v=NoFiYOqnC4o).
 
 ## 🚀 Installation
 
