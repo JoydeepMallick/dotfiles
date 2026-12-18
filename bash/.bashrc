@@ -125,7 +125,7 @@ bleopt complete_auto_delay=100
 bleopt complete_menu_style=align-nowrap
 
 # fnm (Fast Node Manager)
-FNM_PATH="/home/joydeep/.local/share/fnm"
+FNM_PATH="$HOME/.local/share/fnm"
 if [ -d "$FNM_PATH" ]; then
   export PATH="$FNM_PATH:$PATH"
   eval "$(fnm env --shell bash)"
