@@ -112,11 +112,11 @@ cd ~/dotfiles
 <details>
     <summary>Optional: Install listed APT packages</summary>
     
-    The repository includes an `install.sh` script that installs the packages listed in `packages/apt.txt`.
+The repository includes an `install.sh` script that installs the packages listed in `packages/apt.txt`.
 
-    ```bash
-    ./install.sh
-    ```
+```bash
+./install.sh
+```
 
 </details>
 
