@@ -20,6 +20,35 @@ Dotfiles are configuration files (usually hidden files beginning with `.`) that 
 
 This repository uses [GNU Stow](https://www.gnu.org/software/stow/) to manage symlinks, keeping configurations version-controlled while placing them in their expected locations. A simple video explaining the usage of stow can be [found here](https://www.youtube.com/watch?v=NoFiYOqnC4o).
 
+<details>
+<summary>Expand Vim setup instructions</summary>
+
+### Prerequisites
+
+- Vim
+- Node.js (required by coc.nvim)
+- clangd (C/C++ language server)
+
+### Setup
+
+1. Install Vim using APT.
+2. Install fnm and Node.js LTS.
+3. Install vim-plug.
+4. Open Vim and run `:PlugInstall`.
+5. Ensure clangd is installed and available in PATH.
+
+### Dependencies
+
+| Component | Purpose |
+|---|---|
+| fnm | Node.js version management |
+| Node.js | Runtime required by coc.nvim |
+| clangd | C/C++ language server |
+| vim-plug | Vim plugin manager |
+| coc.nvim | Language-server integration |
+
+</details>
+
 ## 🚀 Installation
 
 **Prerequisites:** Git and GNU Stow.
