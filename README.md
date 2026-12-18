@@ -109,6 +109,14 @@ git clone https://github.com/JoydeepMallick/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ```
 
+Optional: Install listed APT packages
+
+The repository includes an `install.sh` script that installs the packages listed in `packages/apt.txt`.
+
+```bash
+./install.sh
+```
+
 Deploy configurations:
 
 ```bash
