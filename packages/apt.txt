@@ -1,0 +1,17 @@
+
+# Version control and dotfile management
+git
+stow
+
+# Editor and search
+vim
+ripgrep
+
+# C/C++ development and competitive programming
+build-essential
+clangd
+gdb
+
+# Terminal enhancements
+lsd
+
