@@ -21,6 +21,17 @@ Dotfiles are configuration files (usually hidden files beginning with `.`) that 
 This repository uses [GNU Stow](https://www.gnu.org/software/stow/) to manage symlinks, keeping configurations version-controlled while placing them in their expected locations. A simple video explaining the usage of stow can be [found here](https://www.youtube.com/watch?v=NoFiYOqnC4o).
 
 <details>
+    <summary>Expand to see Oh-my-bash setup</summary>
+### Prerequisites
+- curl or wget
+- git
+### Setup
+- Installation guide can be found [here](https://github.com/ohmybash/oh-my-bash).
+- It backs up old .bashrc with a different name and creates a new one, so just use the necessary details, delete this and rename and use old one.
+    
+</details>
+
+<details>
 <summary>Expand Vim setup instructions</summary>
 
 ### Prerequisites
