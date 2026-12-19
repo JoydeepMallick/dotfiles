@@ -29,7 +29,7 @@ This repository uses [GNU Stow](https://www.gnu.org/software/stow/) to manage sy
 
 ### Setup
 - Installation guide can be found [here](https://github.com/ohmybash/oh-my-bash).
-- It backs up old .bashrc with a different name and creates a new one, so just use the necessary details, delete this and rename and use old one.
+- It backs up old `.bashrc` with a different name and creates a new one, so just use the necessary details, delete this and rename and use old one.
     
 </details>
 
