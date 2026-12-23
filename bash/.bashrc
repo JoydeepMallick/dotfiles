@@ -131,10 +131,6 @@ if [ -d "$FNM_PATH" ]; then
   eval "$(fnm env --shell bash)"
 fi
 
-# Attach ble.sh as the VERY LAST line of ~/.bashrc
-[[ ! ${BLE_VERSION-} ]] || ble-attach
-
-
 
 # Path to your oh-my-bash installation.
 export OSH="$HOME/.oh-my-bash"
@@ -142,3 +138,17 @@ export OSH="$HOME/.oh-my-bash"
 # Set name of the theme to load. Optionally, if you set this to "random"
 # it'll load a random theme each time that oh-my-bash is loaded.
 OSH_THEME="powerbash10k"
+
+# Oh My Bash plugins, aliases, and completions
+completions=(git ssh)
+aliases=(general)
+plugins=(git bashmarks)
+
+# Launch Oh My Bash
+source "$OSH/oh-my-bash.sh"
+
+# Attach ble.sh as the VERY LAST line of ~/.bashrc
+[[ ! ${BLE_VERSION-} ]] || ble-attach
+
+
+
