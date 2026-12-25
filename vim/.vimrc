@@ -497,7 +497,7 @@ let g:lightline = {
       \ },
       \ 'active': {
       \   'left': [ [ 'mode', 'paste' ], [ 'gitbranch',  'filename' ] ],
-      \   'right': [ [ 'lineinfo' ], ['percent'], [ 'fileformat', 'fileencoding', 'filetype', 'charvaluehex' ] ]
+      \   'right': [ [ 'lineinfo' ], ['percent'], [ 'fileformat', 'fileencoding', 'filetype'  ] ]
       \ },
       \ 'inactive': {
       \   'left': [ [ 'mode', 'paste' ], [ 'gitbranch', 'filename' ] ],
@@ -529,27 +529,32 @@ endfunction
 
 
 function! LightLineFugitive()
-if &ft !~? 'vimfiler\|gundo' && exists("*FugitiveHead")
-let _ = FugitiveHead()
-return strlen(_) ? ' '._ : ''
-endif
-return ''
+  if winwidth(0) > 85 && &ft !~? 'vimfiler\|gundo' && exists("*FugitiveHead")
+    let _ = FugitiveHead()
+    return strlen(_) ? ' '._ : ''
+  endif
+  return ''
 endfunction
  
 function! LightLineFileformat()
-  return winwidth(0) > 70 ? (&fileformat . ' ' . WebDevIconsGetFileFormatSymbol()) : ''
+  return winwidth(0) > 100 ? (&fileformat . ' ' . WebDevIconsGetFileFormatSymbol()) : ''
 endfunction 
 
 function! LightLineFiletype()
-return winwidth(0) > 70 ? (strlen(&filetype) ? &filetype . ' ' . WebDevIconsGetFileTypeSymbol() : 'no ft') : ''
+return winwidth(0) > 90 ? (strlen(&filetype) ? &filetype . ' ' . WebDevIconsGetFileTypeSymbol() : 'no ft') : ''
 endfunction 
 
 function! LightLineFileencoding()
-  return winwidth(0) > 70 ? (strlen(&fenc) ? &fenc : &enc) : ''
+  return winwidth(0) > 105 ? (strlen(&fenc) ? &fenc : &enc) : ''
 endfunction
  
 function! LightLineMode()
-  return winwidth(0) > 60 ? lightline#mode() : ''
+  if winwidth(0) > 80
+    return lightline#mode()
+  elseif winwidth(0) > 55
+    return strpart(lightline#mode(), 0,1)
+  endif 
+  return ''
 endfunction
 
 
