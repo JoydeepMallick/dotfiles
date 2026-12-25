@@ -35,8 +35,7 @@ set belloff=all
  
 "Encoding
 set encoding=utf-8
-set fileencoding=utf-8
-set termencoding=utf-8
+scriptencoding utf-8
  
 " Whitespace
 set textwidth=79
@@ -280,7 +279,10 @@ endtry
  
  
 " setting nerdfont (syntax is platform dependent see https://vi.stackexchange.com/a/15452 )
-set guifont=JetBrainsMono\ Nerd\ Font\ Medium\ 16
+" install JetBrainsMono NerdFontMono NFM, if its not mono font some symbols
+" with greater width get truncated in display, ensure its installed in
+" windows/linux system beforehand.
+set guifont=JetBrainsMono\ Nerd\ Font\ Mono\ 16
  
 " set current line to highlight
 set cursorline
@@ -484,6 +486,7 @@ let g:coc_global_extensions = [
 " https://www.reddit.com/r/vim/comments/lvgjmo/lightline_glyphs/
 " https://pastebin.com/z608uujk
 
+set noshowmode
 set laststatus=2
 
 let g:lightline = {
@@ -493,17 +496,15 @@ let g:lightline = {
       \ 'tabline': 1
       \ },
       \ 'active': {
-      \   'left': [ [ 'mode', 'paste' ], [ 'gitbranch', 'filename' ], [ 'readonly', 'modified' ] ],
+      \   'left': [ [ 'mode', 'paste' ], [ 'gitbranch',  'filename' ] ],
       \   'right': [ [ 'lineinfo' ], ['percent'], [ 'fileformat', 'fileencoding', 'filetype', 'charvaluehex' ] ]
       \ },
       \ 'inactive': {
-      \   'left': [ [ 'mode', 'paste' ], [ 'gitbranch', 'filename' ], [ 'readonly', 'modified' ] ],
+      \   'left': [ [ 'mode', 'paste' ], [ 'gitbranch', 'filename' ] ],
       \   'right': [ [ 'lineinfo' ], [ 'percent' ], [ 'fileformat', 'fileencoding', 'filetype' ] ]
       \ },
       \ 'component_function': {
-      \   'modified': 'LightLineModified',
       \   'filename': 'LightLineFilename',
-      \   'readonly': 'LightLineReadonly',
       \   'fileformat': 'LightLineFileformat',
       \   'filetype': 'LightLineFiletype',
       \   'fileencoding': 'LightLineFileencoding',
@@ -515,24 +516,18 @@ let g:lightline = {
       \ }
 
 
-
-function! LightLineModified()
-  return &ft =~ 'help\|vimfiler\|gundo' ? '' : &modified ? '✹' : &modifiable ? ' ' : ''
-endfunction
- 
-function! LightLineReadonly()
-  return &ft !~? 'help\|vimfiler\|gundo' && &readonly ? '' : ''
-endfunction
-
 function! LightLineFilename()
-  return ('' != LightLineReadonly() ? LightLineReadonly() . ' ' : '') .
-        \ (&ft == 'vimfiler' ? vimfiler#get_status_string() :
-        \  &ft == 'unite' ? unite#get_status_string() :
-        \  &ft == 'vimshell' ? vimshell#get_status_string() :
-        \ '' != expand('%:t') ? expand('%:t') : '[No Name]') .
-        \ ('' != LightLineModified() ? ' ' . LightLineModified() : '')
+    let filename = expand('%:t') != '' ? expand('%:t') : '[No Name]'
+    if &readonly
+        let filename = ' ' . filename
+    endif
+    if &modified
+        let filename .= ' '
+    endif
+    return filename
 endfunction
- 
+
+
 function! LightLineFugitive()
 if &ft !~? 'vimfiler\|gundo' && exists("*FugitiveHead")
 let _ = FugitiveHead()
