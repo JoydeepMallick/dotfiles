@@ -2,7 +2,7 @@
 
 My personal Linux configurations, managed with **Git** and **GNU Stow**.
 
-Currently includes Bash and Vim configurations for my WSL2 Debian environment.
+Currently includes Bash, Tmux, and Vim configurations for my WSL2 Debian environment.
 
 ## 📂 Structure
 
@@ -10,6 +10,10 @@ Currently includes Bash and Vim configurations for my WSL2 Debian environment.
 dotfiles/
 ├── bash/
 │   └── .bashrc
+├── packages/
+│   └── apt.txt
+├── tmux/
+│   └── .tmux.conf
 └── vim/
     └── .vimrc
 ```
@@ -21,7 +25,7 @@ Dotfiles are configuration files (usually hidden files beginning with `.`) that 
 This repository uses [GNU Stow](https://www.gnu.org/software/stow/) to manage symlinks, keeping configurations version-controlled while placing them in their expected locations. A simple video explaining the usage of stow can be [found here](https://www.youtube.com/watch?v=NoFiYOqnC4o).
 
 <details>
-    <summary>Expand to see Oh-my-bash setup</summary>
+<summary>Expand to see Oh-my-bash setup</summary>
     
 ### Prerequisites
 - curl or wget
@@ -29,7 +33,7 @@ This repository uses [GNU Stow](https://www.gnu.org/software/stow/) to manage sy
 
 ### Setup
 - Installation guide can be found [here](https://github.com/ohmybash/oh-my-bash).
-- It backs up old `.bashrc` with a different name and creates a new one, so just use the necessary details, delete this and rename and use old one.
+- It backs up old `.bashrc` with a different name (`~/.bashrc.omb-TIMESTAMP`) and creates a new one, so just copy the necessary details, delete the new file, and rename/use your old one.
     
 </details>
 
@@ -41,15 +45,16 @@ This repository uses [GNU Stow](https://www.gnu.org/software/stow/) to manage sy
 - Vim
 - Node.js (required by coc.nvim)
 - clangd (C/C++ language server)
-- Nerd Font (JetbrainsMono Nerd Font Mono NFM) 
+- `ripgrep` & `bat` (for `fzf.vim` search and syntax-highlighted previews)
+- Nerd Font (JetBrainsMono Nerd Font Mono NFM) 
 
 ### Setup
 
-1. Install Vim using APT.
-2. Install fnm and Node.js LTS.
-3. Install vim-plug.
-4. Open Vim and run `:PlugInstall`.
-5. Ensure clangd is installed and available in PATH.
+1. Install Vim and CLI search tools (`ripgrep`, `bat`) using APT.
+2. Install `fnm` and Node.js LTS.
+3. Install `vim-plug`.
+4. Ensure `~/.vimrc` is symlinked via Stow, then open Vim and run `:PlugInstall`.
+5. Run `:CocInstall coc-clangd` (or ensure `clangd` is installed and available in `PATH`).
 
 ### Dependencies
 
@@ -58,8 +63,38 @@ This repository uses [GNU Stow](https://www.gnu.org/software/stow/) to manage sy
 | fnm | Node.js version management |
 | Node.js | Runtime required by coc.nvim |
 | clangd | C/C++ language server |
+| ripgrep / bat | Fast fuzzy finding and previews |
 | vim-plug | Vim plugin manager |
 | coc.nvim | Language-server integration |
+
+</details>
+
+<details>
+<summary>Expand Tmux setup instructions</summary>
+
+### Prerequisites
+
+- `tmux`
+- `git`
+- Nerd Font (for status bar icons and separators)
+
+### Setup
+
+1. Install tmux via APT:
+   ```bash
+   sudo apt update && sudo apt install tmux -y
+   ```
+2. Install **TPM** (Tmux Plugin Manager):
+   ```bash
+   git clone https://github.com ~/.tmux/plugins/tpm
+   ```
+3. Symlink `.tmux.conf` from the `~/dotfiles` root directory (`stow tmux`).
+4. Start a tmux session (`tmux`) and press `Prefix` + `I` (capital `i`) to fetch and install plugins.
+
+### Notes & Troubleshooting
+
+- **Theme / Plugin Refresh:** If themes or plugins fail to update properly, remove the `~/.tmux` directory (`rm -rf ~/.tmux`), reinstall TPM, and reload your config (`tmux source ~/.tmux.conf`).
+- **Stow Directory:** Always run `stow tmux` from inside `~/dotfiles`, not from inside `~/dotfiles/tmux`.
 
 </details>
 
@@ -90,10 +125,10 @@ bash ble-nightly/ble.sh --install ~/.local/share
 The `.bashrc` configuration loads ble.sh and attaches it to the interactive shell.
 
 ```bash
-source -- "$HOME/.local/share/blesh/ble.sh" --attach=none
+source -- "\$HOME/.local/share/blesh/ble.sh" --attach=none
 
 # Keep this at the very end of .bashrc
-[[ ! ${BLE_VERSION-} ]] || ble-attach
+[[ ! \${BLE_VERSION-} ]] || ble-attach
 ```
 
 ### Notes
@@ -105,8 +140,6 @@ source -- "$HOME/.local/share/blesh/ble.sh" --attach=none
 
 </details>
 
-
-
 ## 🚀 Installation
 
 **Prerequisites:** Git and GNU Stow.
@@ -116,7 +149,7 @@ sudo apt update
 sudo apt install git stow -y
 ```
 
-Clone the repository:
+Clone the repository and navigate into the root folder:
 
 ```bash
 git clone https://github.com/JoydeepMallick/dotfiles.git ~/dotfiles
@@ -124,7 +157,7 @@ cd ~/dotfiles
 ```
 
 <details>
-    <summary>Optional: Install listed APT packages</summary>
+<summary>Optional: Install listed APT packages</summary>
     
 The repository includes an `install.sh` script that installs the packages listed in `packages/apt.txt`.
 
@@ -134,20 +167,23 @@ The repository includes an `install.sh` script that installs the packages listed
 
 </details>
 
-Deploy configurations:
+Deploy configurations (**must be run from inside `~/dotfiles`**):
 
 ```bash
+cd ~/dotfiles
 stow bash
+stow tmux
 stow vim
 ```
 
-> **Note:** Move or back up existing configuration files before deploying if they conflict with Stow's symlinks.
+> **Note:** Move, back up, or remove existing configuration files (such as `~/.bashrc`, `~/.tmux.conf`, or `~/.vimrc`) before deploying if they conflict with Stow's symlinks.
 
 ## 🔄 Updating
 
 After modifying configurations:
 
 ```bash
+cd ~/dotfiles
 git add .
 git commit -m "Update dotfiles"
 git push
@@ -165,3 +201,4 @@ git pull
 <p align="center">
   <i>Simple configs. Portable setup. 🐧</i>
 </p>
+
