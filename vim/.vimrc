@@ -480,6 +480,30 @@ let g:coc_global_extensions = [
       \ 'coc-texlab',
       \ ]
 
+" coc.nvim runtime settings (self-contained in .vimrc)
+augroup MyCocSettings
+  autocmd!
+  autocmd User CocNvimInit call s:SetupCocConfig()
+augroup END
+
+function! s:SetupCocConfig() abort
+  call coc#config('snippets.ultisnips.pythonPrompt', v:false)
+  " Disable inlay hints (avoids Vim 9.1 open_line SEGV)
+  call coc#config('inlayHint.enable', v:false)
+
+  " Persistent inline virtual text diagnostics
+  call coc#config('diagnostic.virtualText', v:true)
+  call coc#config('diagnostic.virtualTextCurrentLineOnly', v:false)
+
+  " Custom left-gutter diagnostic symbols
+  call coc#config('diagnostic.errorSign', "\uea87")
+  call coc#config('diagnostic.warningSign', "\uea6c")
+  call coc#config('diagnostic.infoSign', "\uea74")
+  call coc#config('diagnostic.hintSign', "\uea61")
+endfunction
+
+
+
 " ___________________________ lightline settings ___________________________
 
 " read more :-
