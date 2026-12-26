@@ -492,7 +492,7 @@ function! s:SetupCocConfig() abort
   call coc#config('inlayHint.enable', v:false)
 
   " Persistent inline virtual text diagnostics
-  call coc#config('diagnostic.virtualText', v:true)
+  call coc#config('diagnostic.virtualText', v:false)
   call coc#config('diagnostic.virtualTextCurrentLineOnly', v:false)
 
   " Custom left-gutter diagnostic symbols
