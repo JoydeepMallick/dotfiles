@@ -200,7 +200,8 @@ let &t_EI = "\<Esc>[2 q"
 
 " Plugins installed via Vim Plug
 call plug#begin()
- 
+
+" some colorschemes
 Plug 'rose-pine/vim'
 Plug 'catppuccin/vim', { 'as': 'catppuccin' }
 Plug 'rakr/vim-one'
@@ -211,6 +212,9 @@ Plug 'mihaigmarin/vim-colorscheme-gemini'
 " highlight yanked text 
 Plug 'machakann/vim-highlightedyank'
  
+" Live preview for :s replacements & command ranges
+Plug 'markonm/traces.vim'
+
 " On-demand loading
 Plug 'preservim/nerdtree', { 'on':  'NERDTreeToggle' }
 Plug 'tiagofumo/vim-nerdtree-syntax-highlight'
