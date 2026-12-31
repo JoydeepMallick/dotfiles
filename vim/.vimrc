@@ -368,9 +368,14 @@ nnoremap <leader>fr :Rg <C-R><C-W> <C-R>=expand('%:p')<CR><CR>
 let g:copilot_node_command = '~/.nvm/versions/node/v20.15.0/bin/node'
 
 "_____________________________ trigger tab completion for coc vim _____________________________
-" Hard coded it node path of my system since default path can't find location
-" let g:coc_node_path = '~/.nvm/versions/node/v20.15.0/bin/node'
-" let g:coc_node_path = trim(system('which node')) " not working
+
+" Ensure coc.nvim finds Node.js (prefer system PATH -> silent fallback to nvm)
+if !executable('node')
+  let s:nvm_nodes = sort(glob('~/.nvm/versions/node/*/bin/node', 0, 1))
+  if !empty(s:nvm_nodes) && executable(s:nvm_nodes[-1])
+    let g:coc_node_path = s:nvm_nodes[-1]
+  endif
+endif
 
 
 " Use tab for trigger completion with characters ahead and navigate.
@@ -480,27 +485,18 @@ let g:coc_global_extensions = [
       \ 'coc-texlab',
       \ ]
 
-" coc.nvim runtime settings (self-contained in .vimrc)
-augroup MyCocSettings
-  autocmd!
-  autocmd User CocNvimInit call s:SetupCocConfig()
-augroup END
-
-function! s:SetupCocConfig() abort
-  call coc#config('snippets.ultisnips.pythonPrompt', v:false)
-  " Disable inlay hints (avoids Vim 9.1 open_line SEGV)
-  call coc#config('inlayHint.enable', v:false)
-
-  " Persistent inline virtual text diagnostics
-  call coc#config('diagnostic.virtualText', v:false)
-  call coc#config('diagnostic.virtualTextCurrentLineOnly', v:false)
-
-  " Custom left-gutter diagnostic symbols
-  call coc#config('diagnostic.errorSign', "\uea87")
-  call coc#config('diagnostic.warningSign', "\uea6c")
-  call coc#config('diagnostic.infoSign', "\uea74")
-  call coc#config('diagnostic.hintSign', "\uea61")
-endfunction
+" coc.nvim runtime settings (loaded before coc.nvim initializes)
+let g:coc_user_config = {
+            \ 'snippets.ultisnips.enable': v:false,
+            \ 'snippets.ultisnips.pythonPrompt': v:false,
+            \ 'inlayHint.enable': v:false,
+            \ 'diagnostic.virtualText': v:true,
+            \ 'diagnostic.virtualTextCurrentLineOnly': v:false,
+            \ 'diagnostic.errorSign': "\uf00d",
+            \ 'diagnostic.warningSign': "\uf12a",
+            \ 'diagnostic.infoSign': "\uf129",
+            \ 'diagnostic.hintSign': "\uf0eb",
+            \ }
 
 
 
